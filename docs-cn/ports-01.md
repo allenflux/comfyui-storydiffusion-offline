@@ -1,4 +1,4 @@
-# ComfyUI\_StoryDiffusion · 接线图册
+# StoryDiffusion · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `Comic_Type`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["Comic_Type"]
-    A["image · IMAGE<br/>scene_prompts · STRING<br/>fonts_list · COMBO<br/>text_size · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Comic_Type · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `EasyFunction_Lite`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["EasyFunction_Lite"]
-    A["repo1 · STRING<br/>repo2 · STRING<br/>unet · COMBO<br/>gguf · COMBO<br/>另有 9 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>info · STORY_CONDITIONING_1"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyFunction_Lite · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,15 +62,7 @@ flowchart LR
 
 工作流标识 `Pre_Translate_prompt`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["Pre_Translate_prompt"]
-    A["scene_prompts · STRING<br/>keep_character_name · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pre_Translate_prompt · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,17 +76,7 @@ flowchart LR
 
 工作流标识 `StoryDiffusion_Apply`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["StoryDiffusion_Apply"]
-    A["model · MODEL<br/>vae · VAE<br/>infer_mode · COMBO<br/>photomake_ckpt · COMBO<br/>另有 4 项"] -->|必填| N
-    B["info · STORY_CONDITIONING_1<br/>CLIP_VISION"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>switch · DIFFCONDI"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StoryDiffusion_Apply · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,17 +99,7 @@ flowchart LR
 
 工作流标识 `StoryDiffusion_CLIPTextEncode`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["StoryDiffusion_CLIPTextEncode"]
-    A["clip · CLIP<br/>switch · DIFFCONDI<br/>width · INT<br/>height · INT<br/>另有 9 项"] -->|必填| N
-    B["image · IMAGE<br/>control_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["positive · CONDITIONING<br/>negative · CONDITIONING<br/>condition · DIFFINFO<br/>width · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StoryDiffusion_CLIPTextEncode · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,15 +130,7 @@ flowchart LR
 
 工作流标识 `StoryDiffusion_KSampler`　·　菜单 `Storydiffusion`
 
-```mermaid
-flowchart LR
-    N["StoryDiffusion_KSampler"]
-    A["model · MODEL<br/>seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 9 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StoryDiffusion_KSampler · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
