@@ -1,49 +1,98 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="StoryDiffusion · 让同一角色贯穿多格漫画"></h1>
+# StoryDiffusion
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/170-story-scene-text.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 StoryDiffusion 把一组场景提示词编排成连续画面，在多格漫画中维持角色特征的一致性。节点覆盖提示词预处理、条件编码、采样和漫画排版。
+## 简介
 
-## 使用示例
+用 StoryDiffusion 把一组场景提示词编排成连续画面，在多格漫画中维持角色特征的一致性。
 
-![编写角色和分镜描述 → 编码各格提示词 → 采样生成连续画面 → 排版为多格漫画](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 分开描述固定角色和各幕场景
+- 用 `comic_type` 选择漫画分格版式
+- 自定义对白字体、字号和换行
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [StoryDiffusion\_Apply](docs-cn/ports-01.md#node-4) · `infer_mode`  
+  `story` · `classic` · `flux_pulid` · `infiniteyou` · `uno` · `realcustom` · `instant_character` · `dreamo` · `qwen_image` · `flux_omi` · `bagel_edit` · `story_maker` · `story_and_maker` · `consistory` · `kolor_face` · `msdiffusion`
+- [StoryDiffusion\_Apply](docs-cn/ports-01.md#node-4) · `quantize_mode`  
+  `fp8` · `nf4` · `fp16`
+- [StoryDiffusion\_KSampler](docs-cn/ports-01.md#node-6) · `scheduler`  
+  `simple` · `sgm_uniform` · `karras` · `exponential` · `ddim_uniform` · `beta` · `normal` · `linear_quadratic` · `kl_optimal`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 6 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>把分镜排成多格漫画</summary>
+
+把角色设定和各格的场景描述分开编写，让同一角色在不同画面中保留辨识特征。采样后选择漫画版式，安排分格和对白。
+
+相关节点　[StoryDiffusion\_Apply](docs-cn/ports-01.md#node-4) · [StoryDiffusion\_CLIPTextEncode](docs-cn/ports-01.md#node-5) · [StoryDiffusion\_KSampler](docs-cn/ports-01.md#node-6) · [Comic\_Type](docs-cn/ports-01.md#node-1)
+
+![把分镜排成多格漫画](docs-cn/art/workflow.svg)
+
+![StoryDiffusion_Apply 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>提取分镜文字</summary>
+
+解析带有 `#` 和 `[NC]` 标记的两行分镜，关闭 `keep_character_name` 以省略角色名。
+
+示例节点　[Pre\_Translate\_prompt](docs-cn/ports-01.md#node-3)
+
+![提取分镜文字](docs-cn/art/node-003.svg)
+
+</details>
+
+<details>
+<summary>从文字生成连续四格分镜</summary>
+
+![从文字生成连续四格分镜](images/storytxt2img.png)
+
+</details>
+
+<details>
+<summary>在同一画面中安排两个角色</summary>
+
+![在同一画面中安排两个角色](images/msdiffusion_txt2img_2role1img.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[提取分镜文字 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/170-story-scene-text.json)
+
+预览文本应包含 `blue-river`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **2.0.5**　·　**6** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-storydiffusion-offline@2.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Comic\_Type**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `StoryDiffusion_KSampler`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Comic\_Type](docs-cn/ports-01.md#node-1) | `Comic_Type` | 6 / 0 | `IMAGE` |
-| [EasyFunction\_Lite](docs-cn/ports-01.md#node-2) | `EasyFunction_Lite` | 13 / 0 | `MODEL` · `CLIP` · `STORY_CONDITIONING_1` |
-| [Pre\_Translate\_prompt](docs-cn/ports-01.md#node-3) | `Pre_Translate_prompt` | 2 / 0 | `STRING` |
-| [StoryDiffusion\_Apply](docs-cn/ports-01.md#node-4) | `StoryDiffusion_Apply` | 8 / 2 | `MODEL` · `DIFFCONDI` |
-| [StoryDiffusion\_CLIPTextEncode](docs-cn/ports-01.md#node-5) | `StoryDiffusion_CLIPTextEncode` | 13 / 2 | `CONDITIONING` · `DIFFINFO` · `INT` |
-| [StoryDiffusion\_KSampler](docs-cn/ports-01.md#node-6) | `StoryDiffusion_KSampler` | 13 / 0 | `LATENT` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
