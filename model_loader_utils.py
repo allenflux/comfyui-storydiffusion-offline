@@ -21,17 +21,11 @@ import re
 import random
 import torch
 import gc
-from omegaconf import OmegaConf
+from ._bundled.omegaconf import OmegaConf
 from PIL import Image
 import numpy as np
-import cv2
-from diffusers import ( DDIMScheduler, 
-                       KDPM2AncestralDiscreteScheduler, LMSDiscreteScheduler,
-                        DPMSolverMultistepScheduler, DPMSolverSinglestepScheduler,
-                       EulerDiscreteScheduler, HeunDiscreteScheduler,
-                       KDPM2DiscreteScheduler,
-                       EulerAncestralDiscreteScheduler, UniPCMultistepScheduler,
-                        DDPMScheduler, LCMScheduler)
+from ._offline_cv2 import cv2
+from ._vendor.diffusers import DDIMScheduler, KDPM2AncestralDiscreteScheduler, LMSDiscreteScheduler, DPMSolverMultistepScheduler, DPMSolverSinglestepScheduler, EulerDiscreteScheduler, HeunDiscreteScheduler, KDPM2DiscreteScheduler, EulerAncestralDiscreteScheduler, UniPCMultistepScheduler, DDPMScheduler, LCMScheduler
 
 from .msdiffusion.models.projection import Resampler
 from .msdiffusion.models.modelWrapper import MSAdapter as MSAdapterWarpper
@@ -339,7 +333,7 @@ def insight_face_loader(infer_mode,use_photov2,auraface,onnx_provider="cpu",mask
         from insightface.app import FaceAnalysis
         from transformers import pipeline
         pipeline_mask = pipeline("image-segmentation", model=mask_repo,
-                                 trust_remote_code=True)
+                                 trust_remote_code=False)
 
         app_face = FaceAnalysis(name='buffalo_l', root=insightface_root_path,
                                 providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
@@ -350,7 +344,7 @@ def insight_face_loader(infer_mode,use_photov2,auraface,onnx_provider="cpu",mask
         from insightface.app import FaceAnalysis
         from transformers import pipeline
         pipeline_mask = pipeline("image-segmentation", model=mask_repo,
-                                 trust_remote_code=True)
+                                 trust_remote_code=False)
         if use_photov2:
             from .utils.insightface_package import FaceAnalysis2
             if auraface:
@@ -608,12 +602,12 @@ def load_model_tag(repo,device,select_method):
     if "flor" in select_method.lower():#"thwri/CogFlorence-2-Large-Freeze"
         #pip install flash_attn
         from transformers import AutoModelForCausalLM, AutoProcessor, AutoConfig
-        model = _om.guarded_hf_call(AutoModelForCausalLM.from_pretrained, repo, trust_remote_code=True).to(
+        model = _om.guarded_hf_call(AutoModelForCausalLM.from_pretrained, repo, trust_remote_code=False).to(
             device)
-        processor = _om.guarded_hf_call(AutoProcessor.from_pretrained, repo, trust_remote_code=True)
+        processor = _om.guarded_hf_call(AutoProcessor.from_pretrained, repo, trust_remote_code=False)
     else:
-        model = _om.guarded_hf_call(AutoModel.from_pretrained, repo, trust_remote_code=True)
-        processor = _om.guarded_hf_call(AutoTokenizer.from_pretrained, repo, trust_remote_code=True)#tokenizer
+        model = _om.guarded_hf_call(AutoModel.from_pretrained, repo, trust_remote_code=False)
+        processor = _om.guarded_hf_call(AutoTokenizer.from_pretrained, repo, trust_remote_code=False)#tokenizer
     model.eval()
     return model,processor
 
@@ -835,8 +829,8 @@ def pre_text2infer(role_text,scene_text,lora_trigger_words,use_lora,tag_list):
 
 
 def convert_cf2diffuser(model):
-    from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
-    from diffusers import UNet2DConditionModel
+    from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
+    from ._vendor.diffusers import UNet2DConditionModel
     config_file = os.path.join(cur_path,"local_repo/unet/config.json")
     cf_state_dict = model.diffusion_model.state_dict()
     unet_state_dict = model.model_config.process_unet_state_dict_for_saving(cf_state_dict)
@@ -1047,8 +1041,8 @@ def convert_clip2diffuser(clip):
     from contextlib import nullcontext
 
     try:
-        from accelerate import init_empty_weights
-        from accelerate.utils import set_module_tensor_to_device
+        from ._vendor.accelerate import init_empty_weights
+        from ._vendor.accelerate.utils import set_module_tensor_to_device
         is_accelerate_available = True
     except:
         pass
@@ -1064,7 +1058,7 @@ def convert_clip2diffuser(clip):
     text_encoder_sd = clip.get_sd()
     text_encoder_2_sd = clip.get_sd()
 
-    from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_open_clip_checkpoint,convert_ldm_clip_checkpoint
+    from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_open_clip_checkpoint, convert_ldm_clip_checkpoint
     text_encoder = convert_ldm_clip_checkpoint(text_encoder_sd, text_encoder=text_encoder)
     text_encoder=None
     text_encoder_2 = convert_open_clip_checkpoint(text_encoder_2_sd,config_name=os.path.join(cur_path, 'local_repo/text_encoder_2'))    
@@ -1074,8 +1068,8 @@ def convert_clip2diffuser(clip):
 
 
 def convert_cfvae2diffuser(VAE,use_flux=False):
-    from diffusers import AutoencoderKL
-    from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_vae_checkpoint
+    from ._vendor.diffusers import AutoencoderKL
+    from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_vae_checkpoint
     if use_flux:
         vae_config = os.path.join(cur_path, "config/FLUX.1-dev/vae/config.json")
     else:
@@ -1184,7 +1178,7 @@ def Loader_Flux_Pulid(model,cf_model, ipadapter_ckpt_path,quantized_mode,aggress
 def Loader_InfiniteYou(extra_info,VAE,quantize_mode):
     logging.info("start InfiniteYou mode processing...")    
     from .pipelines.pipeline_infu_flux import InfUFluxPipeline
-    from diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig,FluxTransformer2DModel
+    from ._vendor.diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig, FluxTransformer2DModel
     from transformers import BitsAndBytesConfig as TransformersBitsAndBytesConfig,T5EncoderModel
     from .pipelines.resampler import Resampler
     
@@ -1221,7 +1215,7 @@ def Loader_InfiniteYou(extra_info,VAE,quantize_mode):
         vae=convert_cfvae2diffuser(VAE,use_flux=True)
     elif extra_info.get("gguf_path") is not None:
         print("use gguf quantization")   
-        from diffusers import  GGUFQuantizationConfig
+        from ._vendor.diffusers import GGUFQuantizationConfig
         transformer = FluxTransformer2DModel.from_single_file(
             extra_info.get("gguf_path"),
             config=os.path.join(repo_id, "transformer"),
@@ -1297,7 +1291,7 @@ def Loader_InfiniteYou(extra_info,VAE,quantize_mode):
         ff_mult=4,
     )
     image_proj_model_path = os.path.join(find_infusenet[0], 'image_proj_model.bin')
-    ipm_state_dict = torch.load(image_proj_model_path, map_location="cpu",weights_only=False)
+    ipm_state_dict = torch.load(image_proj_model_path, map_location="cpu",weights_only=True)
     image_proj_model.load_state_dict(ipm_state_dict['image_proj'])
     del ipm_state_dict
     _om.guarded_cuda_empty_cache()
@@ -1318,7 +1312,7 @@ def load_pipeline_consistory(cf_model,VAE):
         config_file = os.path.join(cur_path,"local_repo/unet/config.json")
         sdxl_repo = os.path.join(cur_path, "local_repo")
 
-        from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
+        from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
         cf_state_dict = cf_model.model.diffusion_model.state_dict()
         unet_state_dict = cf_model.model.model_config.process_unet_state_dict_for_saving(cf_state_dict)
 
@@ -1344,7 +1338,7 @@ def Loader_KOLOR(repo_id,clip_vision_path,face_ckpt,):
     from .kolors.models.modeling_chatglm import ChatGLMModel
     from .kolors.models.tokenization_chatglm import ChatGLMTokenizer
     from transformers import CLIPVisionModelWithProjection,CLIPImageProcessor
-    from diffusers import  EulerDiscreteScheduler, UNet2DConditionModel, AutoencoderKL
+    from ._vendor.diffusers import EulerDiscreteScheduler, UNet2DConditionModel, AutoencoderKL
 
     logging.info("loader kolor processing...")
 
@@ -1392,8 +1386,8 @@ def GLM_clip(cur_path,chatglm3_path): #https://github.com/kijai/ComfyUI-KwaiKolo
     from contextlib import nullcontext
     from comfy.utils import ProgressBar, load_torch_file
     try:
-        from accelerate import init_empty_weights
-        from accelerate.utils import set_module_tensor_to_device
+        from ._vendor.accelerate import init_empty_weights
+        from ._vendor.accelerate.utils import set_module_tensor_to_device
         is_accelerate_available = True
     except:
         pass
@@ -2244,7 +2238,7 @@ def photomaker_clip_v2(clip,model_,prompt_list,negative_prompt,input_id_images,i
 
 def Loader_UNO(extra_info,offload,quantize_mode,save_quantezed,lora_rank):
     from .UNO.uno.flux.pipeline import UNOPipeline
-    from accelerate import Accelerator
+    from ._vendor.accelerate import Accelerator
     accelerator = Accelerator()
     device= accelerator.device
     if extra_info is not None:
@@ -2308,15 +2302,15 @@ def load_pipeline_realcustom(cf_model,realcustom_checkpoint):
     unet_model = UNet2DConditionModelDiffusers(**unet_config)
     unet_model.eval()
 
-    #cf_state_dict=torch.load(unet_checkpoint,weights_only=False, map_location="cpu")
+    #cf_state_dict=torch.load(unet_checkpoint,weights_only=True, map_location="cpu")
     cf_state_dict = cf_model.model.diffusion_model.state_dict()
     unet_state_dict = cf_model.model.model_config.process_unet_state_dict_for_saving(cf_state_dict)
 
-    from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
+    from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
     cf_state_dict = convert_ldm_unet_checkpoint(unet_state_dict, unet_model.config)
     unet_model.load_state_dict(cf_state_dict, strict=False)
 
-    realcustom_DICT=torch.load(realcustom_checkpoint,weights_only=False, map_location="cpu")
+    realcustom_DICT=torch.load(realcustom_checkpoint,weights_only=True, map_location="cpu")
     unet_model.load_state_dict(realcustom_DICT, strict=False)
     unet_model = torch.compile(unet_model, disable=True)# CHECK THIS
 
@@ -2596,7 +2590,7 @@ def realcustom_infer(unet_model,sample_steps,mask_reused_step,emb_dict,latent_di
 
 def load_realcustom_vae(vae,device):
     from .RealCustom.models.vae import AutoencoderKL
-    from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_vae_checkpoint
+    from ._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_vae_checkpoint
 
     vae_config_path = os.path.join(cur_path, "local_repo/vae/config.json")
     # Initialize vae model
@@ -2622,7 +2616,7 @@ def load_realcustom_vae(vae,device):
 
 def load_pipeline_instant_character(extra_info,ip_adapter_path,VAE,quantize_mode):
     from .InstantCharacter.pipeline_wrapper import InstantCharacterFluxPipeline
-    from diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig,FluxTransformer2DModel
+    from ._vendor.diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig, FluxTransformer2DModel
     if extra_info.get("svdq_repo") is not None:
         print("use svdq")
         from nunchaku import NunchakuFluxTransformer2dModel    
@@ -2635,7 +2629,7 @@ def load_pipeline_instant_character(extra_info,ip_adapter_path,VAE,quantize_mode
         pipe = _om.guarded_hf_call(InstantCharacterFluxPipeline.from_pretrained, os.path.join(cur_path,"config/FLUX.1-dev"),vae=vae,transformer=transformer,text_encoder=None,text_encoder_2=None, torch_dtype=torch.bfloat16)
     elif extra_info.get("gguf_path") is not None:
         print("use gguf quantization")   
-        from diffusers import  GGUFQuantizationConfig
+        from ._vendor.diffusers import GGUFQuantizationConfig
         transformer = FluxTransformer2DModel.from_single_file(
             extra_info.get("gguf_path") ,
             config=os.path.join(cur_path, "config/FLUX.1-dev/transformer"),
@@ -2815,7 +2809,7 @@ def instant_character_id_clip(subject_image,siglip_image_encoder,siglip_image_pr
 
 def Loader_Dreamo(extra_info,VAE,quantize_mode,dreamo_lora_path,cfg_distill_path,Turbo_path,device,dreamo_version):
     from .DreamO.dreamo.dreamo_pipeline import DreamOPipeline
-    from diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig,FluxTransformer2DModel
+    from ._vendor.diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig, FluxTransformer2DModel
     #vae=convert_cfvae2diffuser(VAE,use_flux=True)
     repo_list=[i for i  in [extra_info.get("repo1_path"),extra_info.get("repo2_path")] if i is not None]
     if repo_list:
@@ -2824,7 +2818,7 @@ def Loader_Dreamo(extra_info,VAE,quantize_mode,dreamo_lora_path,cfg_distill_path
         raise "you must fill a flux repo"
     if extra_info.get("gguf_path") is not None: #get error
         print("use gguf quantization")
-        from diffusers import  GGUFQuantizationConfig
+        from ._vendor.diffusers import GGUFQuantizationConfig
         transformer = FluxTransformer2DModel.from_single_file(
             extra_info.get("gguf_path"),
             config=os.path.join(cur_path, "config/FLUX.1-dev/transformer"),
@@ -2969,14 +2963,14 @@ def Dreamo_image_encoder(BEN2_path,ref_image1,ref_image2,ref_task1,ref_task2,ref
 def Loader_Flux_Diffuser(extra_info,omi_lora_path,VAE,quantize_mode):
     from .OmniConsistency.src_inference.pipeline import FluxPipeline as FluxPipeline_dif
     from .OmniConsistency.src_inference.pipeline_ import FluxPipeline as FluxPipeline_dif_original
-    from diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig,FluxTransformer2DModel
+    from ._vendor.diffusers import BitsAndBytesConfig as DiffusersBitsAndBytesConfig, FluxTransformer2DModel
     from .OmniConsistency.src_inference.lora_helper import set_single_lora
     flux_dif_repo=os.path.join(cur_path,"config/FLUX.1-dev")
     if extra_info.get("gguf_path") is not None: 
         vae=convert_cfvae2diffuser(VAE,use_flux=True)
         print("use gguf quantization")
      
-        from diffusers import  GGUFQuantizationConfig
+        from ._vendor.diffusers import GGUFQuantizationConfig
         transformer = FluxTransformer2DModel.from_single_file(
             extra_info.get("gguf_path"),
             config=os.path.join(cur_path, "config/FLUX.1-dev/transformer"),

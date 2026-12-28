@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import diffusers
+from ..._vendor import diffusers
 import torch
 
 class AutoencoderKL(diffusers.AutoencoderKL):

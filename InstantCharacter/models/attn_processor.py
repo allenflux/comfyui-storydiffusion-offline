@@ -3,7 +3,7 @@ from typing import Optional
 import torch.nn as nn
 import torch
 import torch.nn.functional as F
-from diffusers.models.embeddings import apply_rotary_emb
+from ..._vendor.diffusers.models.embeddings import apply_rotary_emb
 from einops import rearrange
 
 from .norm_layer import RMSNorm

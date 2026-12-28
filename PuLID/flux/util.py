@@ -167,13 +167,13 @@ def load_flow_model_quintized(name: str, ckpt_path,quantized_mode,aggressive_off
         json_path = os.path.join(folder_paths.base_path, "custom_nodes", "ComfyUI_StoryDiffusion", "utils","config.json")
         test=False
         if  test:
-            from accelerate.utils import set_module_tensor_to_device
-            from accelerate import init_empty_weights
+            from ..._vendor.accelerate.utils import set_module_tensor_to_device
+            from ..._vendor.accelerate import init_empty_weights
             from .convert_nf4_flux import _replace_with_bnb_linear, create_quantized_param, \
                 check_quantized_param
             import safetensors.torch
             import gc
-            from diffusers import FluxTransformer2DModel
+            from ..._vendor.diffusers import FluxTransformer2DModel
             dtype = torch.bfloat16
             is_torch_e4m3fn_available = hasattr(torch, "float8_e4m3fn")
             original_state_dict = safetensors.torch.load_file(ckpt_path)

@@ -17,12 +17,12 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from diffusers.utils import deprecate, logging
-from diffusers.utils.torch_utils import maybe_allow_in_graph
-from diffusers.models.activations import GEGLU, GELU, ApproximateGELU, FP32SiLU, SwiGLU
-from diffusers.models.attention_processor import Attention, JointAttnProcessor2_0
-from diffusers.models.embeddings import SinusoidalPositionalEmbedding
-from diffusers.models.normalization import AdaLayerNorm, AdaLayerNormContinuous, AdaLayerNormZero, RMSNorm, SD35AdaLayerNormZeroX
+from ..._vendor.diffusers.utils import deprecate, logging
+from ..._vendor.diffusers.utils.torch_utils import maybe_allow_in_graph
+from ..._vendor.diffusers.models.activations import GEGLU, GELU, ApproximateGELU, FP32SiLU, SwiGLU
+from ..._vendor.diffusers.models.attention_processor import Attention, JointAttnProcessor2_0
+from ..._vendor.diffusers.models.embeddings import SinusoidalPositionalEmbedding
+from ..._vendor.diffusers.models.normalization import AdaLayerNorm, AdaLayerNormContinuous, AdaLayerNormZero, RMSNorm, SD35AdaLayerNormZeroX
 
 
 logger = logging.get_logger(__name__)

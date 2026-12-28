@@ -18,8 +18,8 @@ import os
 import torch
 import random
 
-from accelerate import infer_auto_device_map, load_checkpoint_and_dispatch, init_empty_weights
-from accelerate.utils import BnbQuantizationConfig, load_and_quantize_model
+from .._vendor.accelerate import infer_auto_device_map, load_checkpoint_and_dispatch, init_empty_weights
+from .._vendor.accelerate.utils import BnbQuantizationConfig, load_and_quantize_model
 from PIL import Image
 
 from .data.data_utils import add_special_tokens, pil_img2rgb

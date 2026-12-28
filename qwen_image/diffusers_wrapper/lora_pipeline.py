@@ -18,27 +18,8 @@ from typing import Callable, Dict, List, Optional, Union
 import torch
 from huggingface_hub.utils import validate_hf_hub_args
 
-from diffusers.utils import (
-    USE_PEFT_BACKEND,
-    deprecate,
-    get_submodule_by_name,
-    is_bitsandbytes_available,
-    is_gguf_available,
-    is_peft_available,
-    is_peft_version,
-    is_torch_version,
-    is_transformers_available,
-    is_transformers_version,
-    logging,
-)
-from diffusers.loaders.lora_base import (  # noqa
-    LORA_WEIGHT_NAME,
-    LORA_WEIGHT_NAME_SAFE,
-    LoraBaseMixin,
-    _fetch_state_dict,
-    _load_lora_into_text_encoder,
-    _pack_dict_with_prefix,
-)
+from ..._vendor.diffusers.utils import USE_PEFT_BACKEND, deprecate, get_submodule_by_name, is_bitsandbytes_available, is_gguf_available, is_peft_available, is_peft_version, is_torch_version, is_transformers_available, is_transformers_version, logging
+from ..._vendor.diffusers.loaders.lora_base import LORA_WEIGHT_NAME, LORA_WEIGHT_NAME_SAFE, LoraBaseMixin, _fetch_state_dict, _load_lora_into_text_encoder, _pack_dict_with_prefix
 from .lora_conversion_utils import (
     _convert_bfl_flux_control_lora_to_diffusers,
     _convert_fal_kontext_lora_to_diffusers,
@@ -78,10 +59,10 @@ _MODULE_NAME_TO_ATTRIBUTE_MAP_FLUX = {"x_embedder": "in_channels"}
 
 def _maybe_dequantize_weight_for_expanded_lora(model, module):
     if is_bitsandbytes_available():
-        from diffusers.quantizers.bitsandbytes import dequantize_bnb_weight
+        from ..._vendor.diffusers.quantizers.bitsandbytes import dequantize_bnb_weight
 
     if is_gguf_available():
-        from diffusers.quantizers.gguf.utils import dequantize_gguf_tensor
+        from ..._vendor.diffusers.quantizers.gguf.utils import dequantize_gguf_tensor
 
     is_bnb_4bit_quantized = module.weight.__class__.__name__ == "Params4bit"
     is_bnb_8bit_quantized = module.weight.__class__.__name__ == "Int8Params"

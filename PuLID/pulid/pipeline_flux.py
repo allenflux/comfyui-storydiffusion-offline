@@ -16,7 +16,7 @@ import gc
 import math
 import os.path
 
-import cv2
+from ..._offline_cv2 import cv2
 import insightface
 import torch
 import torch.nn as nn

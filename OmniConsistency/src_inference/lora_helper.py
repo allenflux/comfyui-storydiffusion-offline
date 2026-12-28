@@ -1,4 +1,4 @@
-from diffusers.models.attention_processor import FluxAttnProcessor2_0
+from ..._vendor.diffusers.models.attention_processor import FluxAttnProcessor2_0
 from safetensors import safe_open
 import re
 import torch

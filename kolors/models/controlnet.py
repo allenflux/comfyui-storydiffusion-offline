@@ -18,37 +18,19 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from diffusers.configuration_utils import ConfigMixin, register_to_config
-from diffusers.loaders.single_file_model import FromOriginalModelMixin
-from diffusers.utils import BaseOutput, logging
-from diffusers.models.attention_processor import (
-    ADDED_KV_ATTENTION_PROCESSORS,
-    CROSS_ATTENTION_PROCESSORS,
-    AttentionProcessor,
-    AttnAddedKVProcessor,
-    AttnProcessor,
-)
-from diffusers.models.embeddings import TextImageProjection, TextImageTimeEmbedding, TextTimeEmbedding, TimestepEmbedding, Timesteps
-from diffusers.models.modeling_utils import ModelMixin
+from ..._vendor.diffusers.configuration_utils import ConfigMixin, register_to_config
+from ..._vendor.diffusers.loaders.single_file_model import FromOriginalModelMixin
+from ..._vendor.diffusers.utils import BaseOutput, logging
+from ..._vendor.diffusers.models.attention_processor import ADDED_KV_ATTENTION_PROCESSORS, CROSS_ATTENTION_PROCESSORS, AttentionProcessor, AttnAddedKVProcessor, AttnProcessor
+from ..._vendor.diffusers.models.embeddings import TextImageProjection, TextImageTimeEmbedding, TextTimeEmbedding, TimestepEmbedding, Timesteps
+from ..._vendor.diffusers.models.modeling_utils import ModelMixin
 
 try:
-    from diffusers.unets.unet_2d_blocks import (
-        CrossAttnDownBlock2D,
-        DownBlock2D,
-        UNetMidBlock2D,
-        UNetMidBlock2DCrossAttn,
-        get_down_block,
-    )
-    from diffusers.unets.unet_2d_condition import UNet2DConditionModel
+    from ..._vendor.diffusers.unets.unet_2d_blocks import CrossAttnDownBlock2D, DownBlock2D, UNetMidBlock2D, UNetMidBlock2DCrossAttn, get_down_block
+    from ..._vendor.diffusers.unets.unet_2d_condition import UNet2DConditionModel
 except:
-    from diffusers.models.unets.unet_2d_blocks import (
-        CrossAttnDownBlock2D,
-        DownBlock2D,
-        UNetMidBlock2D,
-        UNetMidBlock2DCrossAttn,
-        get_down_block,
-    )
-    from diffusers.models.unets.unet_2d_condition import UNet2DConditionModel
+    from ..._vendor.diffusers.models.unets.unet_2d_blocks import CrossAttnDownBlock2D, DownBlock2D, UNetMidBlock2D, UNetMidBlock2DCrossAttn, get_down_block
+    from ..._vendor.diffusers.models.unets.unet_2d_condition import UNet2DConditionModel
 
 
 

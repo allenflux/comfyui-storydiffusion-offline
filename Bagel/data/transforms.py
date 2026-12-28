@@ -4,7 +4,7 @@
 import random
 from PIL import Image
 
-import cv2
+from ..._offline_cv2 import cv2
 import numpy as np
 import torch
 from torchvision import transforms

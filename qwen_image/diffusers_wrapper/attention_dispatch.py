@@ -21,21 +21,8 @@ from typing import Any, Callable, Dict, List, Literal, Optional, Tuple, Union
 
 import torch
 
-from diffusers.utils import (
-    get_logger,
-    is_flash_attn_3_available,
-    is_flash_attn_available,
-    is_flash_attn_version,
-    is_sageattention_available,
-    is_sageattention_version,
-    is_torch_npu_available,
-    is_torch_version,
-    is_torch_xla_available,
-    is_torch_xla_version,
-    is_xformers_available,
-    is_xformers_version,
-)
-from diffusers.utils.constants import DIFFUSERS_ATTN_BACKEND, DIFFUSERS_ATTN_CHECKS
+from ..._vendor.diffusers.utils import get_logger, is_flash_attn_3_available, is_flash_attn_available, is_flash_attn_version, is_sageattention_available, is_sageattention_version, is_torch_npu_available, is_torch_version, is_torch_xla_available, is_torch_xla_version, is_xformers_available, is_xformers_version
+from ..._vendor.diffusers.utils.constants import DIFFUSERS_ATTN_BACKEND, DIFFUSERS_ATTN_CHECKS
 
 
 _REQUIRED_FLASH_VERSION = "2.6.3"

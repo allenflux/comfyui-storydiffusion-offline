@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from diffusers.models.normalization import FP32LayerNorm, RMSNorm
+from .._vendor.diffusers.models.normalization import FP32LayerNorm, RMSNorm
 from typing import Callable, List, Optional, Tuple, Union
 import math
 
@@ -108,7 +108,7 @@ class IPAFluxAttnProcessor2_0(nn.Module):
             value = torch.cat([encoder_hidden_states_value_proj, value], dim=2) # (512+3840,128)
 
         if image_rotary_emb is not None:
-            from diffusers.models.embeddings import apply_rotary_emb
+            from .._vendor.diffusers.models.embeddings import apply_rotary_emb
 
             query = apply_rotary_emb(query, image_rotary_emb)
             key = apply_rotary_emb(key, image_rotary_emb)

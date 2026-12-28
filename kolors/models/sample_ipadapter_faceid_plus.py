@@ -14,25 +14,25 @@ def _load_offline_mem_helper():
 _om = _load_offline_mem_helper()
 import torch
 from transformers import CLIPVisionModelWithProjection,CLIPImageProcessor
-from diffusers.utils import load_image
+from ..._vendor.diffusers.utils import load_image
 import os,sys
 
 from ..pipelines.pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID import StableDiffusionXLPipeline
 from .modeling_chatglm import ChatGLMModel
 from .tokenization_chatglm import ChatGLMTokenizer
 
-from diffusers import  AutoencoderKL
+from ..._vendor.diffusers import AutoencoderKL
 from .unet_2d_condition import UNet2DConditionModel
 
-from diffusers import EulerDiscreteScheduler
+from ..._vendor.diffusers import EulerDiscreteScheduler
 from PIL import Image
 
 root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-import cv2
+from ..._offline_cv2 import cv2
 import numpy as np
 import insightface
-from diffusers.utils import load_image
+from ..._vendor.diffusers.utils import load_image
 from insightface.app import FaceAnalysis
 from insightface.data import get_image as ins_get_image
 

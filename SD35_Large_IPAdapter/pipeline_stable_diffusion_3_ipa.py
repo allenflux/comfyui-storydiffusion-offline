@@ -39,25 +39,18 @@ from transformers import (
     T5TokenizerFast,
 )
 
-from diffusers.image_processor import VaeImageProcessor
-from diffusers.loaders import FromSingleFileMixin, SD3LoraLoaderMixin
-from diffusers.models.autoencoders import AutoencoderKL
-from diffusers.schedulers import FlowMatchEulerDiscreteScheduler
-from diffusers.utils import (
-    USE_PEFT_BACKEND,
-    is_torch_xla_available,
-    logging,
-    replace_example_docstring,
-    scale_lora_layers,
-    unscale_lora_layers,
-)
-from diffusers.utils.torch_utils import randn_tensor
-from diffusers.pipelines.pipeline_utils import DiffusionPipeline
-from diffusers.pipelines.stable_diffusion_3.pipeline_output import StableDiffusion3PipelineOutput
+from .._vendor.diffusers.image_processor import VaeImageProcessor
+from .._vendor.diffusers.loaders import FromSingleFileMixin, SD3LoraLoaderMixin
+from .._vendor.diffusers.models.autoencoders import AutoencoderKL
+from .._vendor.diffusers.schedulers import FlowMatchEulerDiscreteScheduler
+from .._vendor.diffusers.utils import USE_PEFT_BACKEND, is_torch_xla_available, logging, replace_example_docstring, scale_lora_layers, unscale_lora_layers
+from .._vendor.diffusers.utils.torch_utils import randn_tensor
+from .._vendor.diffusers.pipelines.pipeline_utils import DiffusionPipeline
+from .._vendor.diffusers.pipelines.stable_diffusion_3.pipeline_output import StableDiffusion3PipelineOutput
 
 from .models.resampler import TimeResampler
 from .models.transformer_sd3 import SD3Transformer2DModel
-from diffusers.models.normalization import RMSNorm
+from .._vendor.diffusers.models.normalization import RMSNorm
 from einops import rearrange
 
 

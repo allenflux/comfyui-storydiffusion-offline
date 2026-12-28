@@ -15,7 +15,7 @@
 import math
 import re
 
-import cv2
+from ..._offline_cv2 import cv2
 import numpy as np
 import torch
 from torchvision.utils import make_grid

@@ -29,13 +29,13 @@ _om = _load_offline_mem_helper()
 
 from typing import Any, Callable, Dict, List, Optional, Union
 
-import diffusers
+from ..._vendor import diffusers
 import numpy as np
 import torch
 import torch.nn as nn
-from diffusers import FluxPipeline
-from diffusers.pipelines.flux.pipeline_flux import calculate_shift, retrieve_timesteps
-from diffusers.pipelines.flux.pipeline_output import FluxPipelineOutput
+from ..._vendor.diffusers import FluxPipeline
+from ..._vendor.diffusers.pipelines.flux.pipeline_flux import calculate_shift, retrieve_timesteps
+from ..._vendor.diffusers.pipelines.flux.pipeline_output import FluxPipelineOutput
 from einops import repeat
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file

@@ -6,7 +6,7 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 from torch import Tensor
-from diffusers.models.attention_processor import Attention
+from ..._vendor.diffusers.models.attention_processor import Attention
     
 class LoRALinearLayer(nn.Module):
     def __init__(
@@ -135,7 +135,7 @@ class MultiSingleStreamBlockLoraProcessor(nn.Module):
                 key = attn.norm_k(key)
 
             if image_rotary_emb is not None:
-                from diffusers.models.embeddings import apply_rotary_emb
+                from ..._vendor.diffusers.models.embeddings import apply_rotary_emb
                 query = apply_rotary_emb(query, image_rotary_emb)
                 key = apply_rotary_emb(key, image_rotary_emb)
         
@@ -176,7 +176,7 @@ class MultiSingleStreamBlockLoraProcessor(nn.Module):
             query = torch.concat([query[:, :, :scaled_seq_len, :], zero_pad], dim=-2)
             
             if image_rotary_emb is not None:
-                from diffusers.models.embeddings import apply_rotary_emb
+                from ..._vendor.diffusers.models.embeddings import apply_rotary_emb
                 query = apply_rotary_emb(query, image_rotary_emb)
                 key = apply_rotary_emb(key, image_rotary_emb)
             
@@ -295,7 +295,7 @@ class MultiDoubleStreamBlockLoraProcessor(nn.Module):
             value = torch.cat([encoder_hidden_states_value_proj, value], dim=2)
 
             if image_rotary_emb is not None:
-                from diffusers.models.embeddings import apply_rotary_emb
+                from ..._vendor.diffusers.models.embeddings import apply_rotary_emb
                 query = apply_rotary_emb(query, image_rotary_emb)
                 key = apply_rotary_emb(key, image_rotary_emb)
             
@@ -341,7 +341,7 @@ class MultiDoubleStreamBlockLoraProcessor(nn.Module):
             value = torch.cat([encoder_hidden_states_value_proj, value], dim=2)
 
             if image_rotary_emb is not None:
-                from diffusers.models.embeddings import apply_rotary_emb
+                from ..._vendor.diffusers.models.embeddings import apply_rotary_emb
                 query = apply_rotary_emb(query, image_rotary_emb)
                 key = apply_rotary_emb(key, image_rotary_emb)
             

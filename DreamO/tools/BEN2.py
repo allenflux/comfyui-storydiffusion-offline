@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 
-import cv2
+from ..._offline_cv2 import cv2
 import numpy as np
 import torch
 import torch.nn as nn
@@ -16,7 +16,7 @@ import torch.nn.functional as F
 import torch.utils.checkpoint as checkpoint
 from einops import rearrange
 from PIL import Image, ImageOps
-from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+from ..._vendor.timm.models.layers import DropPath, to_2tuple, trunc_normal_
 from torchvision import transforms
 
 

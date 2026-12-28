@@ -27,35 +27,22 @@ from transformers import CLIPImageProcessor
 
 from safetensors import safe_open
 from huggingface_hub.utils import validate_hf_hub_args
-from diffusers import StableDiffusionXLPipeline
+from .._vendor.diffusers import StableDiffusionXLPipeline
 try:
-    from diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput
+    from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput
 except:
     try:
-       from diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
+       from .._vendor.diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
     except:
         try:
-            from diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
+            from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
         except:
             raise "import StableDiffusionXLPipelineOutput,rescale_noise_cfg error"
 #from diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
-from diffusers.loaders import (
-    StableDiffusionXLLoraLoaderMixin,
-    TextualInversionLoaderMixin,
-)
-from diffusers.callbacks import (
-    MultiPipelineCallbacks,
-    PipelineCallback,
-)
-from diffusers.models.lora import adjust_lora_scale_text_encoder
-from diffusers.utils import (
-    _get_model_file,
-    USE_PEFT_BACKEND,
-    deprecate,
-    is_torch_xla_available,
-    scale_lora_layers,
-    unscale_lora_layers,
-)
+from .._vendor.diffusers.loaders import StableDiffusionXLLoraLoaderMixin, TextualInversionLoaderMixin
+from .._vendor.diffusers.callbacks import MultiPipelineCallbacks, PipelineCallback
+from .._vendor.diffusers.models.lora import adjust_lora_scale_text_encoder
+from .._vendor.diffusers.utils import _get_model_file, USE_PEFT_BACKEND, deprecate, is_torch_xla_available, scale_lora_layers, unscale_lora_layers
 
 if is_torch_xla_available():
     import torch_xla.core.xla_model as xm

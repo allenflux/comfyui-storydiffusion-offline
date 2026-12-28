@@ -19,7 +19,7 @@ _om = _load_offline_mem_helper()
 import os.path
 
 import torch
-from diffusers import DDIMScheduler
+from .._vendor.diffusers import DDIMScheduler
 from .consistory_unet_sdxl import ConsistorySDXLUNet2DConditionModel
 from .consistory_pipeline import ConsistoryExtendAttnSDXLPipeline
 from .consistory_utils import FeatureInjector, AnchorCache
@@ -51,7 +51,7 @@ def load_pipeline(repo_id,unet_path,gpu_id=0):
         sdxl_repo = os.path.join(folder_paths.base_path, "custom_nodes/ComfyUI_StoryDiffusion/local_repo")
         original_config_file = os.path.join(folder_paths.base_path, "custom_nodes/ComfyUI_StoryDiffusion/config/sd_xl_base.yaml")
         from safetensors.torch import load_file
-        from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
+        from .._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_ldm_unet_checkpoint
         state_dict = load_file(unet_path)
         unet_config = ConsistorySDXLUNet2DConditionModel.load_config(config_file)
         Unet = ConsistorySDXLUNet2DConditionModel.from_config(unet_config).to(device,torch.float16)

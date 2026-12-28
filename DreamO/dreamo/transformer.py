@@ -17,13 +17,8 @@ from typing import Any, Dict, Optional, Union
 
 import numpy as np
 import torch
-from diffusers.models.modeling_outputs import Transformer2DModelOutput
-from diffusers.utils import (
-    USE_PEFT_BACKEND,
-    logging,
-    scale_lora_layers,
-    unscale_lora_layers,
-)
+from ..._vendor.diffusers.models.modeling_outputs import Transformer2DModelOutput
+from ..._vendor.diffusers.utils import USE_PEFT_BACKEND, logging, scale_lora_layers, unscale_lora_layers
 
 logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
 

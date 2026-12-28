@@ -38,10 +38,10 @@ from typing import TYPE_CHECKING, Literal
 import torch
 import torch.nn.functional as F
 import transformers
-from accelerate import Accelerator, DeepSpeedPlugin
-from accelerate.logging import get_logger
-from accelerate.utils import set_seed
-from diffusers.optimization import get_scheduler
+from .._vendor.accelerate import Accelerator, DeepSpeedPlugin
+from .._vendor.accelerate.logging import get_logger
+from .._vendor.accelerate.utils import set_seed
+from .._vendor.diffusers.optimization import get_scheduler
 from einops import rearrange
 from PIL import Image
 from safetensors.torch import load_file

@@ -18,7 +18,7 @@ from typing import List
 
 import torch
 import torch.nn as nn
-from diffusers.pipelines.controlnet import MultiControlNetModel
+from ..._vendor.diffusers.models.controlnets.multicontrolnet import MultiControlNetModel
 
 from .attention_processor import MaskedIPAttnProcessor2_0 as IPAttnProcessor, AttnProcessor2_0 as AttnProcessor, \
     CNAttnProcessor2_0 as CNAttnProcessor

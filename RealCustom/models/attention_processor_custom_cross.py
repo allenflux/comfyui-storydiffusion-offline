@@ -20,8 +20,8 @@ import torch.nn.functional as F
 from torch import nn
 
 # from diffusers.utils import deprecate, logging, maybe_allow_in_graph
-from diffusers.utils import deprecate, logging
-from diffusers.utils.import_utils import is_xformers_available
+from ..._vendor.diffusers.utils import deprecate, logging
+from ..._vendor.diffusers.utils.import_utils import is_xformers_available
 from einops import rearrange
 import random
 

@@ -18,7 +18,7 @@ _om = _load_offline_mem_helper()
 from PIL import Image
 from einops import rearrange
 import torch
-from diffusers.pipelines.flux.pipeline_flux import *
+from .._vendor.diffusers.pipelines.flux.pipeline_flux import *
 from transformers import SiglipVisionModel, SiglipImageProcessor, AutoModel, AutoImageProcessor
 
 from .models.attn_processor import FluxIPAttnProcessor

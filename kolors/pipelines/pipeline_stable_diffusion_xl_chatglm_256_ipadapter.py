@@ -42,37 +42,22 @@ from transformers import (
 )
 from transformers import XLMRobertaModel, ChineseCLIPTextModel
 
-from diffusers.image_processor import VaeImageProcessor,PipelineImageInput
-from diffusers.loaders import (
-    FromSingleFileMixin, 
-    IPAdapterMixin,
-    LoraLoaderMixin,
-    TextualInversionLoaderMixin
-)
-from diffusers.models import AutoencoderKL, UNet2DConditionModel,ImageProjection
-from diffusers.models.attention_processor import (
-    AttnProcessor2_0,
-    LoRAAttnProcessor2_0,
-    LoRAXFormersAttnProcessor,
-    XFormersAttnProcessor,
-)
-from diffusers.schedulers import KarrasDiffusionSchedulers
-from diffusers.utils import (
-    is_accelerate_available,
-    is_accelerate_version,
-    logging,
-    replace_example_docstring,
-)
+from ..._vendor.diffusers.image_processor import VaeImageProcessor, PipelineImageInput
+from ..._vendor.diffusers.loaders import FromSingleFileMixin, IPAdapterMixin, LoraLoaderMixin, TextualInversionLoaderMixin
+from ..._vendor.diffusers.models import AutoencoderKL, UNet2DConditionModel, ImageProjection
+from ..._vendor.diffusers.models.attention_processor import AttnProcessor2_0, LoRAAttnProcessor2_0, LoRAXFormersAttnProcessor, XFormersAttnProcessor
+from ..._vendor.diffusers.schedulers import KarrasDiffusionSchedulers
+from ..._vendor.diffusers.utils import is_accelerate_available, is_accelerate_version, logging, replace_example_docstring
 try:
-    from diffusers.utils import randn_tensor
+    from ..._vendor.diffusers.utils import randn_tensor
 except:
-    from diffusers.utils.torch_utils import randn_tensor
-from diffusers.pipelines.pipeline_utils import DiffusionPipeline
+    from ..._vendor.diffusers.utils.torch_utils import randn_tensor
+from ..._vendor.diffusers.pipelines.pipeline_utils import DiffusionPipeline
 try:
-    from diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
+    from ..._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
 except:
     try:
-        from diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
+        from ..._vendor.diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
     except:
         raise "error"
 
@@ -221,7 +206,7 @@ class StableDiffusionXLPipeline(DiffusionPipeline,  FromSingleFileMixin, LoraLoa
         `enable_model_cpu_offload`, but performance is lower.
         """
         if is_accelerate_available() and is_accelerate_version(">=", "0.14.0"):
-            from accelerate import cpu_offload
+            from ..._vendor.accelerate import cpu_offload
         else:
             raise ImportError("`enable_sequential_cpu_offload` requires `accelerate v0.14.0` or higher")
 
@@ -242,7 +227,7 @@ class StableDiffusionXLPipeline(DiffusionPipeline,  FromSingleFileMixin, LoraLoa
         `enable_sequential_cpu_offload`, but performance is much better due to the iterative execution of the `unet`.
         """
         if is_accelerate_available() and is_accelerate_version(">=", "0.17.0.dev0"):
-            from accelerate import cpu_offload_with_hook
+            from ..._vendor.accelerate import cpu_offload_with_hook
         else:
             raise ImportError("`enable_model_cpu_offload` requires `accelerate v0.17.0` or higher.")
 

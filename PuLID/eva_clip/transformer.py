@@ -9,9 +9,9 @@ from torch import nn
 from torch.nn import functional as F
 
 try:
-    from timm.models.layers import trunc_normal_
+    from ..._vendor.timm.models.layers import trunc_normal_
 except:
-    from timm.layers import trunc_normal_
+    from ..._vendor.timm.layers import trunc_normal_
     
 from .rope import VisionRotaryEmbedding, VisionRotaryEmbeddingFast
 from .utils import to_2tuple

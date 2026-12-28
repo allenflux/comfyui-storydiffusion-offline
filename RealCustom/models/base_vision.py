@@ -26,12 +26,12 @@ from dataclasses import dataclass
 from functools import partial
 from typing import Any, Callable, Dict, Optional, Protocol, Tuple, Union
 
-import timm
+from ..._vendor import timm
 import torch
 import torch.nn as nn
 import torchvision.transforms.functional as TVF
 from PIL.Image import Image
-from timm.models.vision_transformer import Block, VisionTransformer
+from ..._vendor.timm.models.vision_transformer import Block, VisionTransformer
 from torch.distributed.fsdp.wrap import _module_wrap_policy, _or_policy, transformer_auto_wrap_policy
 from torchvision.transforms import Compose, Resize
 

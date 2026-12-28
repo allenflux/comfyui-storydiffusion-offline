@@ -17,10 +17,10 @@
 # are not a contribution and subject to the license under the LICENSE file located at the root directory.
 
 
-from diffusers.utils import USE_PEFT_BACKEND
+from .._vendor.diffusers.utils import USE_PEFT_BACKEND
 from typing import Callable, Optional
 import torch
-from diffusers.models.attention_processor import Attention
+from .._vendor.diffusers.models.attention_processor import Attention
 from xformers.ops import memory_efficient_attention
 from .consistory_utils import AnchorCache, FeatureInjector, QueryStore
 

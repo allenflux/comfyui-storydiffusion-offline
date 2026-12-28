@@ -16,7 +16,7 @@ import importlib
 import os
 import random
 
-import cv2
+from ..._offline_cv2 import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F

@@ -31,10 +31,10 @@ import os
 import random
 from typing import Optional
 
-import cv2
+from .._offline_cv2 import cv2
 import numpy as np
 import torch
-from diffusers.models import FluxControlNetModel
+from .._vendor.diffusers.models import FluxControlNetModel
 from facexlib.recognition import init_recognition_model
 from huggingface_hub import snapshot_download
 from insightface.app import FaceAnalysis

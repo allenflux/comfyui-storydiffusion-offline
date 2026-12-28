@@ -16,7 +16,7 @@ import os
 import dataclasses
 from typing import Literal
 
-from accelerate import Accelerator
+from .._vendor.accelerate import Accelerator
 from transformers import HfArgumentParser
 from PIL import Image
 import json

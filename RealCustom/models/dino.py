@@ -21,11 +21,11 @@ from dataclasses import dataclass
 from functools import partial
 from typing import Callable, Dict, Tuple
 import os
-import timm
+from ..._vendor import timm
 import torch
 from PIL import Image
 from einops import rearrange
-from timm.models.vision_transformer import Block, VisionTransformer
+from ..._vendor.timm.models.vision_transformer import Block, VisionTransformer
 from torch.distributed.fsdp.wrap import _module_wrap_policy, _or_policy, transformer_auto_wrap_policy
 from torchvision.transforms import Compose, Resize
 

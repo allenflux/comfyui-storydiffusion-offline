@@ -6,7 +6,7 @@
 import numpy as np
 import torch
 from collections import defaultdict
-from diffusers.utils.import_utils import is_xformers_available
+from .._vendor.diffusers.utils.import_utils import is_xformers_available
 from typing import Optional, List
 
 from .utils.general_utils import get_dynamic_threshold

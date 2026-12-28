@@ -4,7 +4,7 @@ from typing import List, Union
 import numpy as np
 import PIL.Image
 
-from diffusers.utils import BaseOutput
+from ..._vendor.diffusers.utils import BaseOutput
 
 
 @dataclass

@@ -42,35 +42,20 @@ from transformers import (
     CLIPVisionModelWithProjection,
 )
 
-from diffusers.utils.import_utils import is_invisible_watermark_available
+from ..._vendor.diffusers.utils.import_utils import is_invisible_watermark_available
 
-from diffusers.callbacks import MultiPipelineCallbacks, PipelineCallback
-from diffusers.image_processor import PipelineImageInput, VaeImageProcessor
-from diffusers.loaders import (
-    FromSingleFileMixin,
-    IPAdapterMixin,
-    StableDiffusionXLLoraLoaderMixin,
-    TextualInversionLoaderMixin,
-)
-from diffusers.models import AutoencoderKL, ImageProjection, UNet2DConditionModel
-from diffusers.models.attention_processor import (
-    AttnProcessor2_0,
-    XFormersAttnProcessor,
-)
-from diffusers.models.lora import adjust_lora_scale_text_encoder
-from diffusers.schedulers import KarrasDiffusionSchedulers
-from diffusers.utils import (
-    USE_PEFT_BACKEND,
-    deprecate,
-    logging,
-    replace_example_docstring,
-    scale_lora_layers,
-    unscale_lora_layers,
-)
-from diffusers.utils.torch_utils import is_compiled_module, randn_tensor
-from diffusers.pipelines.pipeline_utils import DiffusionPipeline, StableDiffusionMixin
-from diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
-from diffusers.pipelines.controlnet import MultiControlNetModel
+from ..._vendor.diffusers.callbacks import MultiPipelineCallbacks, PipelineCallback
+from ..._vendor.diffusers.image_processor import PipelineImageInput, VaeImageProcessor
+from ..._vendor.diffusers.loaders import FromSingleFileMixin, IPAdapterMixin, StableDiffusionXLLoraLoaderMixin, TextualInversionLoaderMixin
+from ..._vendor.diffusers.models import AutoencoderKL, ImageProjection, UNet2DConditionModel
+from ..._vendor.diffusers.models.attention_processor import AttnProcessor2_0, XFormersAttnProcessor
+from ..._vendor.diffusers.models.lora import adjust_lora_scale_text_encoder
+from ..._vendor.diffusers.schedulers import KarrasDiffusionSchedulers
+from ..._vendor.diffusers.utils import USE_PEFT_BACKEND, deprecate, logging, replace_example_docstring, scale_lora_layers, unscale_lora_layers
+from ..._vendor.diffusers.utils.torch_utils import is_compiled_module, randn_tensor
+from ..._vendor.diffusers.pipelines.pipeline_utils import DiffusionPipeline, StableDiffusionMixin
+from ..._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
+from ..._vendor.diffusers.models.controlnets.multicontrolnet import MultiControlNetModel
 
 from ..models.controlnet import ControlNetModel
 

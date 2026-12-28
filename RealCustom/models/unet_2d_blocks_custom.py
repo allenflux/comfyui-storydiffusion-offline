@@ -19,15 +19,15 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from diffusers.utils import is_torch_version, logging
+from ..._vendor.diffusers.utils import is_torch_version, logging
 # from diffusers.models.attention import AdaGroupNorm
-from diffusers.models.attention_processor import Attention, AttnAddedKVProcessor, AttnAddedKVProcessor2_0
+from ..._vendor.diffusers.models.attention_processor import Attention, AttnAddedKVProcessor, AttnAddedKVProcessor2_0
 try:
-    from diffusers.models.transformers.dual_transformer_2d import DualTransformer2DModel
+    from ..._vendor.diffusers.models.transformers.dual_transformer_2d import DualTransformer2DModel
 except:
-    from diffusers.models.dual_transformer_2d import DualTransformer2DModel
+    from ..._vendor.diffusers.models.dual_transformer_2d import DualTransformer2DModel
     
-from diffusers.models.resnet import Downsample2D, FirDownsample2D, FirUpsample2D, KDownsample2D, KUpsample2D, ResnetBlock2D, Upsample2D
+from ..._vendor.diffusers.models.resnet import Downsample2D, FirDownsample2D, FirUpsample2D, KDownsample2D, KUpsample2D, ResnetBlock2D, Upsample2D
 # from diffusers.models.transformer_2d import Transformer2DModel
 from .transformer_2d_custom import Transformer2DModel
 from ..utils import update_dict

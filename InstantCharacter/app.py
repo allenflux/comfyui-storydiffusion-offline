@@ -50,7 +50,7 @@ pipe.init_adapter(
 )
 
 # load matting model
-birefnet = _om.guarded_hf_call(AutoModelForImageSegmentation.from_pretrained, birefnet_path, trust_remote_code=True)
+birefnet = _om.guarded_hf_call(AutoModelForImageSegmentation.from_pretrained, birefnet_path, trust_remote_code=False)
 birefnet.to('cuda')
 birefnet.eval()
 birefnet_transform_image = transforms.Compose([

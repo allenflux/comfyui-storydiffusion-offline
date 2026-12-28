@@ -20,16 +20,16 @@ import comfy.utils
 import node_helpers
 import torch
 import os
-from omegaconf import OmegaConf
+from .._bundled.omegaconf import OmegaConf
 try:
     from .diffusers_wrapper import QwenImageTransformer2DModel    
 except:
-    from diffusers import QwenImageTransformer2DModel
+    from .._vendor.diffusers import QwenImageTransformer2DModel
     
 from .diffusers_wrapper import QwenImageEditPipeline,QwenImagePipeline
 from transformers.modeling_utils import no_init_weights
-from diffusers import  FlowMatchEulerDiscreteScheduler
-from diffusers.models import QwenImageTransformer2DModel
+from .._vendor.diffusers import FlowMatchEulerDiscreteScheduler
+from .._vendor.diffusers.models import QwenImageTransformer2DModel
 import torch
 import torch.nn as nn
 from safetensors.torch import safe_open
@@ -71,7 +71,7 @@ def load_quwen_image(cpu_offload,cpu_offload_blocks,no_pin_memory, dir_path,repo
         
 
     elif  gguf_path is not None:
-        from diffusers import  GGUFQuantizationConfig
+        from .._vendor.diffusers import GGUFQuantizationConfig
         transformer = QwenImageTransformer2DModel.from_single_file(
             gguf_path,
             config=os.path.join(model_id, "transformer"),
@@ -142,7 +142,7 @@ def load_quwen_image(cpu_offload,cpu_offload_blocks,no_pin_memory, dir_path,repo
                 model_id,transformer=transformer, VAE=vae, torch_dtype=torch.bfloat16,
             )
     
-    from diffusers.hooks import apply_group_offloading
+    from .._vendor.diffusers.hooks import apply_group_offloading
     onload_device = torch.device("cuda")
     apply_group_offloading(pipeline.transformer, onload_device=onload_device, offload_type="block_level", num_blocks_per_group=1)
     #pipeline.enable_model_cpu_offload()

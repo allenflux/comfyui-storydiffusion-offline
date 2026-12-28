@@ -18,7 +18,7 @@ _om = _load_offline_mem_helper()
 # located at the root directory.
 
 import torch
-from diffusers import DDIMScheduler
+from .._vendor.diffusers import DDIMScheduler
 from .consistory_unet_sdxl import ConsistorySDXLUNet2DConditionModel
 from .consistory_pipeline import ConsistoryExtendAttnSDXLPipeline
 from .consistory_utils import FeatureInjector, AnchorCache

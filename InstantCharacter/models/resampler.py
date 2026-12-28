@@ -2,9 +2,9 @@ import torch.nn as nn
 import torch
 import math
 
-from diffusers.models.transformers.transformer_2d import BasicTransformerBlock
-from diffusers.models.embeddings import Timesteps, TimestepEmbedding
-from timm.models.vision_transformer import Mlp
+from ..._vendor.diffusers.models.transformers.transformer_2d import BasicTransformerBlock
+from ..._vendor.diffusers.models.embeddings import Timesteps, TimestepEmbedding
+from ..._vendor.timm.models.vision_transformer import Mlp
 
 from .norm_layer import RMSNorm
 

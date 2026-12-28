@@ -5,14 +5,14 @@ import numpy as np
 import torch
 from transformers import Qwen2_5_VLForConditionalGeneration, Qwen2Tokenizer
 
-from diffusers.image_processor import PipelineImageInput, VaeImageProcessor
+from ..._vendor.diffusers.image_processor import PipelineImageInput, VaeImageProcessor
 from .lora_pipeline import QwenImageLoraLoaderMixin
 from .autoencoder_kl_qwenimage import AutoencoderKLQwenImage
 from .transformer_qwenimage import QwenImageTransformer2DModel
-from diffusers.schedulers import FlowMatchEulerDiscreteScheduler
-from diffusers.utils import is_torch_xla_available, logging, replace_example_docstring
-from diffusers.utils.torch_utils import randn_tensor
-from diffusers.pipelines.pipeline_utils import DiffusionPipeline
+from ..._vendor.diffusers.schedulers import FlowMatchEulerDiscreteScheduler
+from ..._vendor.diffusers.utils import is_torch_xla_available, logging, replace_example_docstring
+from ..._vendor.diffusers.utils.torch_utils import randn_tensor
+from ..._vendor.diffusers.pipelines.pipeline_utils import DiffusionPipeline
 from .pipeline_output import QwenImagePipelineOutput
 
 

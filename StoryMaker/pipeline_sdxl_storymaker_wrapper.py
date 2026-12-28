@@ -29,7 +29,7 @@ _om = _load_offline_mem_helper()
 # import os
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-import cv2
+from .._offline_cv2 import cv2
 # import math
 
 import numpy as np
@@ -38,26 +38,22 @@ from PIL import Image
 import torch, traceback
 # import torch.nn.functional as F
 
-from diffusers.image_processor import PipelineImageInput, VaeImageProcessor
+from .._vendor.diffusers.image_processor import PipelineImageInput, VaeImageProcessor
 
-from diffusers.models import ControlNetModel
+from .._vendor.diffusers.models import ControlNetModel
 
-from diffusers.utils import (
-    deprecate,
-    logging,
-    replace_example_docstring,
-)
-from diffusers.utils.torch_utils import is_compiled_module, is_torch_version
+from .._vendor.diffusers.utils import deprecate, logging, replace_example_docstring
+from .._vendor.diffusers.utils.torch_utils import is_compiled_module, is_torch_version
 try:
-    from diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
+    from .._vendor.diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput
 except:
     try:
-        from diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput
+        from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput
     except:
         raise "load diffuser error check your diffuser version!"
         
-from diffusers import StableDiffusionXLPipeline
-from diffusers.utils.import_utils import is_xformers_available
+from .._vendor.diffusers import StableDiffusionXLPipeline
+from .._vendor.diffusers.utils.import_utils import is_xformers_available
 
 from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
 from insightface.utils import face_align
@@ -66,7 +62,7 @@ from .ip_adapter_.resampler_ import Resampler
 from .ip_adapter_.utils import is_torch2_available
 from .ip_adapter_.ip_adapter_faceid import faceid_plus
 
-from diffusers.pipelines.controlnet import MultiControlNetModel
+from .._vendor.diffusers.models.controlnets.multicontrolnet import MultiControlNetModel
 from .ip_adapter_.attention_processor import CNAttnProcessor2_0 as CNAttnProcessor
 
 from .ip_adapter_.attention_processor_faceid import LoRAIPAttnProcessor2_0 as LoRAIPAttnProcessor, LoRAAttnProcessor2_0 as LoRAAttnProcessor

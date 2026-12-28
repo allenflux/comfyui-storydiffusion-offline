@@ -28,7 +28,7 @@ _om = _load_offline_mem_helper()
 
 # import argparse
 
-import cv2
+from .._offline_cv2 import cv2
 # import gradio as gr
 import numpy as np
 import torch

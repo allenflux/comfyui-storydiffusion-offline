@@ -9,7 +9,7 @@ import torch
 import bitsandbytes as bnb
 from transformers.quantizers.quantizers_utils import get_module_from_name
 import torch.nn as nn
-from accelerate import init_empty_weights
+from .._vendor.accelerate import init_empty_weights
 
 
 def _replace_with_bnb_linear(

@@ -12,7 +12,7 @@ sys.path.append("..")
 
 import numpy as np
 from typing import List
-from diffusers.utils.torch_utils import randn_tensor
+from ..._vendor.diffusers.utils.torch_utils import randn_tensor
 import torch.nn.functional as F
 from skimage import filters
 

@@ -16,8 +16,8 @@ import os
 from typing import List
 
 import torch
-from diffusers import StableDiffusionPipeline
-from diffusers.pipelines.controlnet import MultiControlNetModel
+from ..._vendor.diffusers import StableDiffusionPipeline
+from ..._vendor.diffusers.models.controlnets.multicontrolnet import MultiControlNetModel
 from transformers import CLIPVisionModelWithProjection, CLIPImageProcessor
 from PIL import Image
 

@@ -29,7 +29,7 @@ _om = _load_offline_mem_helper()
 import torch
 from dataclasses import dataclass
 from torch import nn
-from diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_open_clip_checkpoint,convert_ldm_clip_checkpoint
+from ..._vendor.diffusers.pipelines.stable_diffusion.convert_from_ckpt import convert_open_clip_checkpoint, convert_ldm_clip_checkpoint
 from transformers import AutoTokenizer, CLIPTokenizerFast, CLIPTextModel, T5EncoderModel,CLIPTextModelWithProjection,CLIPTextConfig
 from typing import List
 

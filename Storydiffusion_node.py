@@ -1244,7 +1244,7 @@ class StoryDiffusion_KSampler:
 
                 if condition.get("controlnet_path")  is not None and infer_mode!="story":
                     controlnet_path =condition.get("controlnet") 
-                    from diffusers import ControlNetModel
+                    from ._vendor.diffusers import ControlNetModel
                     from safetensors.torch import load_file
                     controlnet = ControlNetModel.from_unet(model.unet)
                     cn_state_dict = load_file(controlnet_path, device="cpu")

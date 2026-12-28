@@ -25,14 +25,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.utils.checkpoint
 
-from diffusers.configuration_utils import ConfigMixin, register_to_config
-from diffusers.loaders import FromOriginalModelMixin
-from diffusers.utils import logging
-from diffusers.utils.accelerate_utils import apply_forward_hook
-from diffusers.models.activations import get_activation
-from diffusers.models.modeling_outputs import AutoencoderKLOutput
-from diffusers.models.modeling_utils import ModelMixin
-from diffusers.models.autoencoders.vae import DecoderOutput, DiagonalGaussianDistribution
+from ..._vendor.diffusers.configuration_utils import ConfigMixin, register_to_config
+from ..._vendor.diffusers.loaders import FromOriginalModelMixin
+from ..._vendor.diffusers.utils import logging
+from ..._vendor.diffusers.utils.accelerate_utils import apply_forward_hook
+from ..._vendor.diffusers.models.activations import get_activation
+from ..._vendor.diffusers.models.modeling_outputs import AutoencoderKLOutput
+from ..._vendor.diffusers.models.modeling_utils import ModelMixin
+from ..._vendor.diffusers.models.autoencoders.vae import DecoderOutput, DiagonalGaussianDistribution
 
 
 logger = logging.get_logger(__name__)  # pylint: disable=invalid-name

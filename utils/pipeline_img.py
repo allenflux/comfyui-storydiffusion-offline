@@ -10,23 +10,19 @@ from torchvision import transforms as T
 from safetensors import safe_open
 from huggingface_hub.utils import validate_hf_hub_args
 from transformers import CLIPImageProcessor, CLIPTokenizer
-from diffusers import StableDiffusionXLPipeline
+from .._vendor.diffusers import StableDiffusionXLPipeline
 try:
-    from diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput,rescale_noise_cfg
+    from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipelineOutput, rescale_noise_cfg
 except:
     try:
-       from diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput,rescale_noise_cfg
+       from .._vendor.diffusers.pipelines.stable_diffusion_xl import StableDiffusionXLPipelineOutput, rescale_noise_cfg
     except:
         try:
-            from diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput,rescale_noise_cfg
+            from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput, rescale_noise_cfg
         except:
             raise "import StableDiffusionXLPipelineOutput,rescale_noise_cfg error"
 
-from diffusers.utils import (
-    _get_model_file,
-    is_transformers_available,
-    logging,
-)
+from .._vendor.diffusers.utils import _get_model_file, is_transformers_available, logging
 
 from . import PhotoMakerIDEncoder
 

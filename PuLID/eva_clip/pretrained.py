@@ -280,15 +280,10 @@ def download_pretrained_from_url(
         else:
             return download_target
 
-    with urllib.request.urlopen(url) as source, open(download_target, "wb") as output:
-        with tqdm(total=int(source.headers.get("Content-Length")), ncols=80, unit='iB', unit_scale=True) as loop:
-            while True:
-                buffer = source.read(8192)
-                if not buffer:
-                    break
-
-                output.write(buffer)
-                loop.update(len(buffer))
+    from ._safe_net import bounded_urlopen_to_file
+    bounded_urlopen_to_file(
+        url, download_target, timeout=30, total_timeout=600, max_bytes=4 * 1024 * 1024 * 1024,
+    )
 
     if expected_sha256 and not hashlib.sha256(open(download_target, "rb").read()).hexdigest().startswith(expected_sha256):
         raise RuntimeError(f"Model has been downloaded but the SHA256 checksum does not not match")

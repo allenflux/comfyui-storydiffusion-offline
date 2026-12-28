@@ -20,10 +20,10 @@ import torch.nn.functional as F
 from torch import nn
 
 # from diffusers.utils import maybe_allow_in_graph
-from diffusers.models.activations import get_activation
-from diffusers.models.attention_processor import Attention
+from ..._vendor.diffusers.models.activations import get_activation
+from ..._vendor.diffusers.models.attention_processor import Attention
 from .attention_processor_custom_cross import Attention as CrossAttention
-from diffusers.models.embeddings import CombinedTimestepLabelEmbeddings
+from ..._vendor.diffusers.models.embeddings import CombinedTimestepLabelEmbeddings
 
 from ..utils import update_dict
 

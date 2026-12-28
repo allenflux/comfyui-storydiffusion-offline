@@ -18,45 +18,19 @@ import torch
 import torch.nn as nn
 import torch.utils.checkpoint
 
-from diffusers.configuration_utils import ConfigMixin, register_to_config
-from diffusers.loaders import PeftAdapterMixin, UNet2DConditionLoadersMixin
-from diffusers.loaders.single_file_model import FromOriginalModelMixin
-from diffusers.utils import USE_PEFT_BACKEND, BaseOutput, deprecate, logging, scale_lora_layers, unscale_lora_layers
-from diffusers.models.activations import get_activation
-from diffusers.models.attention_processor import (
-    ADDED_KV_ATTENTION_PROCESSORS,
-    CROSS_ATTENTION_PROCESSORS,
-    Attention,
-    AttentionProcessor,
-    AttnAddedKVProcessor,
-    AttnProcessor,
-)
-from diffusers.models.embeddings import (
-    GaussianFourierProjection,
-    GLIGENTextBoundingboxProjection,
-    ImageHintTimeEmbedding,
-    ImageProjection,
-    ImageTimeEmbedding,
-    TextImageProjection,
-    TextImageTimeEmbedding,
-    TextTimeEmbedding,
-    TimestepEmbedding,
-    Timesteps,
-)
-from diffusers.models.modeling_utils import ModelMixin
+from ..._vendor.diffusers.configuration_utils import ConfigMixin, register_to_config
+from ..._vendor.diffusers.loaders import PeftAdapterMixin, UNet2DConditionLoadersMixin
+from ..._vendor.diffusers.loaders.single_file_model import FromOriginalModelMixin
+from ..._vendor.diffusers.utils import USE_PEFT_BACKEND, BaseOutput, deprecate, logging, scale_lora_layers, unscale_lora_layers
+from ..._vendor.diffusers.models.activations import get_activation
+from ..._vendor.diffusers.models.attention_processor import ADDED_KV_ATTENTION_PROCESSORS, CROSS_ATTENTION_PROCESSORS, Attention, AttentionProcessor, AttnAddedKVProcessor, AttnProcessor
+from ..._vendor.diffusers.models.embeddings import GaussianFourierProjection, GLIGENTextBoundingboxProjection, ImageHintTimeEmbedding, ImageProjection, ImageTimeEmbedding, TextImageProjection, TextImageTimeEmbedding, TextTimeEmbedding, TimestepEmbedding, Timesteps
+from ..._vendor.diffusers.models.modeling_utils import ModelMixin
 
 try:
-    from diffusers.models.unet_2d_blocks import (
-        get_down_block,
-        get_mid_block,
-        get_up_block,
-    )
+    from ..._vendor.diffusers.models.unet_2d_blocks import get_down_block, get_mid_block, get_up_block
 except:
-    from diffusers.models.unets.unet_2d_blocks import (
-        get_down_block,
-        get_mid_block,
-        get_up_block,
-    )
+    from ..._vendor.diffusers.models.unets.unet_2d_blocks import get_down_block, get_mid_block, get_up_block
 
 
 

@@ -4,7 +4,7 @@ import math
 import torch
 import torch.nn as nn
 
-from diffusers.models.embeddings import Timesteps, TimestepEmbedding
+from ..._vendor.diffusers.models.embeddings import Timesteps, TimestepEmbedding
 
 def get_timestep_embedding(
     timesteps: torch.Tensor,

@@ -52,7 +52,7 @@ def load_model(ckpt, device='cpu'):
             for k in f.keys():
                 pl_sd[k] = f.get_tensor(k)
     else:
-        pl_sd = torch.load(ckpt,weights_only=False, map_location=device,)
+        pl_sd = torch.load(ckpt,weights_only=True, map_location=device,)
     return pl_sd
 
 def load_safetensors(path):
@@ -74,7 +74,7 @@ def load_checkpoint(local_path, repo_id, name):
             checkpoint = load_safetensors(local_path)
         else:
             print(f"Loading checkpoint from {local_path}")
-            checkpoint = torch.load(local_path, weights_only=False,map_location='cpu')
+            checkpoint = torch.load(local_path, weights_only=True,map_location='cpu')
     elif repo_id is not None and name is not None:
         print(f"Loading checkpoint {name} from repo id {repo_id}")
         checkpoint = load_from_repo_id(repo_id, name)
@@ -312,7 +312,7 @@ def load_flow_model_only_lora(
 
     
     print("Loading lora")
-    lora_sd = load_sft(lora_ckpt_path, device=str(device)) if lora_ckpt_path.endswith("safetensors") else torch.load(lora_ckpt_path,weights_only=False, map_location='cpu')
+    lora_sd = load_sft(lora_ckpt_path, device=str(device)) if lora_ckpt_path.endswith("safetensors") else torch.load(lora_ckpt_path,weights_only=True, map_location='cpu')
     
     #print("Loading main checkpoint")
     # load_sft doesn't support torch.device
@@ -328,7 +328,7 @@ def load_flow_model_only_lora(
         sd.update(lora_sd)
         missing, unexpected = model.load_state_dict(sd, strict=False, assign=True)
     else:
-        dit_state = torch.load(ckpt_path,weights_only=False, map_location='cpu')
+        dit_state = torch.load(ckpt_path,weights_only=True, map_location='cpu')
         sd = {}
         for k in dit_state.keys():
             sd[k.replace('module.','')] = dit_state[k]
@@ -372,7 +372,7 @@ def load_flow_model_only_lora_(
     if ckpt_path is not None:
         print("Loading lora")
         lora_sd = load_sft(lora_ckpt_path, device=str(device)) if lora_ckpt_path.endswith("safetensors")\
-            else torch.load(lora_ckpt_path,weights_only=False, map_location='cpu')
+            else torch.load(lora_ckpt_path,weights_only=True, map_location='cpu')
         
         print("Loading main checkpoint")
         # load_sft doesn't support torch.device
@@ -382,7 +382,7 @@ def load_flow_model_only_lora_(
             sd.update(lora_sd)
             missing, unexpected = model.load_state_dict(sd, strict=False, assign=True)
         else:
-            dit_state = torch.load(ckpt_path,weights_only=False, map_location='cpu')
+            dit_state = torch.load(ckpt_path,weights_only=True, map_location='cpu')
             sd = {}
             for k in dit_state.keys():
                 sd[k.replace('module.','')] = dit_state[k]

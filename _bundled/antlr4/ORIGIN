@@ -1,0 +1,2 @@
+Pure Python subset adapted to use package-relative imports, excluding test/CLI files.
+antlr4_python3_runtime-4.9.3-py3-none-any.whl 563eb4b0a0645e2d247cc6ef044eb372d60fd89b2662797658c0414ebadd302f

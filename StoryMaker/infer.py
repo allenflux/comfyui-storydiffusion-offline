@@ -12,7 +12,7 @@ def _load_offline_mem_helper():
         _sp.loader.exec_module(_m)
     return _m
 _om = _load_offline_mem_helper()
-import cv2, os
+from .._offline_cv2 import cv2; import os
 import torch
 import numpy as np
 from PIL import Image
@@ -20,8 +20,8 @@ from PIL import Image
 # register_heif_opener()
 # import pillow_heif
 # pillow_heif.register_avif_opener()
-from diffusers.utils import load_image
-from diffusers import EulerAncestralDiscreteScheduler, UniPCMultistepScheduler
+from .._vendor.diffusers.utils import load_image
+from .._vendor.diffusers import EulerAncestralDiscreteScheduler, UniPCMultistepScheduler
 
 from insightface.app import FaceAnalysis
 from pipeline_sdxl_storymaker import StableDiffusionXLStoryMakerPipeline

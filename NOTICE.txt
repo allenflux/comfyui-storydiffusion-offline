@@ -1,0 +1,7 @@
+StoryDiffusion 集成按原文保留各子项目条款。InstantCharacter 仅限学术、研究和教育用途。FLUX 与 SD3.5 资源须依随附许可使用，不能视作 Apache 封装授权的延伸。Ink Free 的原始权利及用途限制见字体内嵌文本。离线打包调整了本地资源加载，相关模型未修改。
+The FLUX.1 [dev] Model is licensed by Black Forest Labs. Inc. under the FLUX.1 [dev] Non-Commercial License. Copyright Black Forest Labs. Inc.
+
+IN NO EVENT SHALL BLACK FOREST LABS, INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
+Any rights to covered FLUX.1 [dev] models or derivatives are granted directly by Black Forest Labs under the included FLUX.1 [dev] Non-Commercial License. The ComfyUI integration was modified for offline use. No model weights were modified.
+
+This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.

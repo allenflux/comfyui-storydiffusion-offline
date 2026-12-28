@@ -3,7 +3,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from diffusers.models.lora import LoRALinearLayer
+from ..._vendor.diffusers.models.lora import LoRALinearLayer
 
 
 class LoRAAttnProcessor(nn.Module):

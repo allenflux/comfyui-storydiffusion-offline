@@ -17,20 +17,11 @@
 # are not a contribution and subject to the license under the LICENSE file located at the root directory.
 
 import torch
-from diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
-from diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipeline, \
-    rescale_noise_cfg, EXAMPLE_DOC_STRING
-from diffusers.models.attention_processor import (
-    AttnProcessor2_0,
-    FusedAttnProcessor2_0,
-    XFormersAttnProcessor,)
-from diffusers.loaders import FromSingleFileMixin
-from diffusers.utils import (
-    deprecate,
-    is_torch_xla_available,
-    logging,
-    replace_example_docstring,
-)
+from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_output import StableDiffusionXLPipelineOutput
+from .._vendor.diffusers.pipelines.stable_diffusion_xl.pipeline_stable_diffusion_xl import StableDiffusionXLPipeline, rescale_noise_cfg, EXAMPLE_DOC_STRING
+from .._vendor.diffusers.models.attention_processor import AttnProcessor2_0, FusedAttnProcessor2_0, XFormersAttnProcessor
+from .._vendor.diffusers.loaders import FromSingleFileMixin
+from .._vendor.diffusers.utils import deprecate, is_torch_xla_available, logging, replace_example_docstring
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 from .attention_processor import register_extended_self_attn

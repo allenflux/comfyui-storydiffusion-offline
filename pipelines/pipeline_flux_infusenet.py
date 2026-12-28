@@ -18,11 +18,11 @@ from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import torch
-from diffusers import FluxControlNetPipeline
-from diffusers.models.controlnet_flux import FluxControlNetModel, FluxMultiControlNetModel
-from diffusers.image_processor import PipelineImageInput
-from diffusers.pipelines.flux.pipeline_output import FluxPipelineOutput
-from diffusers.utils import replace_example_docstring, is_torch_xla_available, logging
+from .._vendor.diffusers import FluxControlNetPipeline
+from .._vendor.diffusers.models.controlnets.controlnet_flux import FluxControlNetModel, FluxMultiControlNetModel
+from .._vendor.diffusers.image_processor import PipelineImageInput
+from .._vendor.diffusers.pipelines.flux.pipeline_output import FluxPipelineOutput
+from .._vendor.diffusers.utils import replace_example_docstring, is_torch_xla_available, logging
 
 
 if is_torch_xla_available():

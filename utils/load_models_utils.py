@@ -14,7 +14,7 @@ def _load_offline_mem_helper():
 _om = _load_offline_mem_helper()
 import yaml
 import torch
-from diffusers import StableDiffusionXLPipeline
+from .._vendor.diffusers import StableDiffusionXLPipeline
 from .pipeline import PhotoMakerStableDiffusionXLPipeline
 
 import os

@@ -14,16 +14,12 @@ def _load_offline_mem_helper():
 _om = _load_offline_mem_helper()
 import gc
 
-import cv2
+from ..._offline_cv2 import cv2
 import insightface
 import torch
 import torch.nn as nn
 from basicsr.utils import img2tensor, tensor2img
-from diffusers import (
-    DPMSolverMultistepScheduler,
-    StableDiffusionXLPipeline,
-    UNet2DConditionModel,
-)
+from ..._vendor.diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline, UNet2DConditionModel
 from facexlib.parsing import init_parsing_model
 from facexlib.utils.face_restoration_helper import FaceRestoreHelper
 from huggingface_hub import hf_hub_download, snapshot_download

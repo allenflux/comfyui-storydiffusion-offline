@@ -15,7 +15,7 @@ try:
 except ImportError:
     hvd = None
 
-from timm.loss import LabelSmoothingCrossEntropy
+from ..._vendor.timm.loss import LabelSmoothingCrossEntropy
 
 
 def gather_features(

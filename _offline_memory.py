@@ -217,73 +217,128 @@ def guarded_randn(*args, **kwargs):
     return torch.randn(*args, **kwargs)
 
 
+def _offline_full_dtype(value):
+    if isinstance(value, bool):
+        return torch.bool
+    if isinstance(value, int):
+        return torch.int64
+    if isinstance(value, float):
+        return torch.get_default_dtype()
+    if isinstance(value, complex):
+        return torch.complex128 if torch.get_default_dtype() == torch.float64 else torch.complex64
+    # Infer uncommon NumPy scalars with the native scalar conversion rules.
+    return torch.full((), value, device="meta").dtype
+
+
 def guarded_full(*args, **kwargs):
-    shape = kwargs.get("size") if "size" in kwargs else (args[0] if args else ())
+    shape = kwargs.get("size", args[0] if args else ())
     if isinstance(shape, (tuple, list, torch.Size)):
-        _preflight_shape(shape, kwargs.get("dtype"), kwargs.get("device"), "torch.full")
+        out = kwargs.get("out")
+        if isinstance(out, torch.Tensor):
+            dtype, device = out.dtype, out.device
+        else:
+            dtype, device = kwargs.get("dtype"), kwargs.get("device")
+            if dtype is None:
+                dtype = _offline_full_dtype(kwargs.get("fill_value", args[1] if len(args) > 1 else None))
+        _preflight_shape(shape, dtype, device, "torch.full")
     return torch.full(*args, **kwargs)
 
 
+def _offline_join(fn, operation, args, kwargs):
+    seq = kwargs.get("tensors", args[0] if args else None)
+    if seq is not None and not isinstance(seq, (list, tuple)):
+        seq = list(seq)
+        if "tensors" in kwargs:
+            kwargs["tensors"] = seq
+        else:
+            args = (seq,) + args[1:]
+    if seq and isinstance(seq[0], torch.Tensor):
+        first = seq[0]
+        dtype = first.dtype
+        elements = 0
+        for tensor in seq:
+            if not isinstance(tensor, torch.Tensor):
+                return fn(*args, **kwargs)
+            elements += tensor.numel()
+            if dtype != tensor.dtype:
+                dtype = torch.promote_types(dtype, tensor.dtype)
+        width = first.element_size() if dtype == first.dtype else _dtype_elem_size(dtype)
+        out = kwargs.get("out")
+        device = first.device
+        if isinstance(out, torch.Tensor):
+            width = max(width, out.element_size())
+            device = out.device
+        required = elements * width
+        if required >= _PREFLIGHT_THRESHOLD_BYTES:
+            check_allocation(required, device, operation)
+    return fn(*args, **kwargs)
+
+
 def guarded_cat(*args, **kwargs):
-    try:
-        tensors = kwargs.get("tensors") if "tensors" in kwargs else (args[0] if args else None)
-        if tensors is not None:
-            seq = tensors if isinstance(tensors, (list, tuple)) else list(tensors)
-            if "tensors" in kwargs:
-                kwargs["tensors"] = seq
-            elif args:
-                args = (seq,) + args[1:]
-            if seq and isinstance(seq[0], torch.Tensor):
-                total = sum(tensor_bytes(t) for t in seq if isinstance(t, torch.Tensor))
-                if total >= _PREFLIGHT_THRESHOLD_BYTES:
-                    check_allocation(total, seq[0].device, "torch.cat")
-    except MemoryBudgetExceeded:
-        raise
-    except BaseException as exc:
-        if type(exc).__name__ == "RAMPressureInterrupt":
-            raise
-    return torch.cat(*args, **kwargs)
+    return _offline_join(torch.cat, "torch.cat", args, kwargs)
 
 
 def guarded_stack(*args, **kwargs):
-    try:
-        tensors = kwargs.get("tensors") if "tensors" in kwargs else (args[0] if args else None)
-        if tensors is not None:
-            seq = tensors if isinstance(tensors, (list, tuple)) else list(tensors)
-            if "tensors" in kwargs:
-                kwargs["tensors"] = seq
-            elif args:
-                args = (seq,) + args[1:]
-            if seq and isinstance(seq[0], torch.Tensor):
-                total = sum(tensor_bytes(t) for t in seq if isinstance(t, torch.Tensor))
-                if total >= _PREFLIGHT_THRESHOLD_BYTES:
-                    check_allocation(total, seq[0].device, "torch.stack")
-    except MemoryBudgetExceeded:
-        raise
-    except BaseException as exc:
-        if type(exc).__name__ == "RAMPressureInterrupt":
-            raise
-    return torch.stack(*args, **kwargs)
+    return _offline_join(torch.stack, "torch.stack", args, kwargs)
+
+
+def _offline_repeat_count(repeats, axis, output_size):
+    if output_size is not None and output_size < 0:
+        raise RuntimeError("repeat_interleave: negative output_size")
+    if isinstance(repeats, int):
+        if repeats < 0:
+            raise RuntimeError("repeat_interleave: repeats can not be negative")
+        count = repeats * axis
+    elif isinstance(repeats, torch.Tensor):
+        if repeats.dtype not in (torch.int32, torch.int64) or repeats.ndim > 1:
+            raise RuntimeError("repeat_interleave: repeats must be a scalar or vector of integers")
+        n = repeats.numel()
+        if n != 1 and n != axis:
+            raise RuntimeError("repeat_interleave: repeats must match the selected dimension")
+        if not n:
+            count = 0
+        elif repeats.device.type != "cpu" and output_size is not None:
+            # Preserve the native asynchronous output_size fast path.
+            return output_size
+        elif repeats.device.type == "meta":
+            return 0
+        else:
+            if n == 1:
+                minimum = total = int(repeats.item())
+            elif repeats.device.type == "cpu":
+                minimum, total = int(repeats.min()), int(repeats.sum())
+            else:
+                # One host transfer for both results, only when length is unknown.
+                minimum, total = torch.stack((repeats.min().long(), repeats.sum())).tolist()
+            if minimum < 0 or total < 0:
+                raise RuntimeError("repeat_interleave: negative repeat or count overflow")
+            count = total * axis if n == 1 else total
+    else:
+        return 0  # Invalid signatures are handled by PyTorch.
+    if output_size is not None and count != output_size:
+        raise RuntimeError("repeat_interleave: output_size must equal sum of repeats")
+    return count
 
 
 def guarded_repeat_interleave(*args, **kwargs):
-    try:
-        input_t = kwargs.get("input") if "input" in kwargs else (args[0] if len(args) >= 1 else None)
-        repeats = kwargs.get("repeats") if "repeats" in kwargs else (args[1] if len(args) >= 2 else None)
-        if isinstance(input_t, torch.Tensor) and repeats is not None:
-            if isinstance(repeats, int):
-                est = tensor_bytes(input_t) * max(1, repeats)
-            elif isinstance(repeats, torch.Tensor):
-                est = tensor_bytes(input_t) * max(1, int(repeats.sum().item()) // max(1, repeats.numel()))
-            else:
-                est = 0
-            if est >= _PREFLIGHT_THRESHOLD_BYTES:
-                check_allocation(est, input_t.device, "torch.repeat_interleave")
-    except MemoryBudgetExceeded:
-        raise
-    except BaseException as exc:
-        if type(exc).__name__ == "RAMPressureInterrupt":
-            raise
+    x = kwargs.get("input", args[0] if args else None)
+    repeats = kwargs.get("repeats", args[1] if len(args) > 1 else None)
+    dim = kwargs.get("dim", args[2] if len(args) > 2 else None)
+    if x is None and isinstance(repeats, torch.Tensor):
+        x, repeats = repeats, None
+    if isinstance(x, torch.Tensor):
+        if repeats is None:
+            # Overload returning the repeated indices.
+            repeats, axis, stride = x, x.numel(), 1
+        elif dim is None:
+            axis, stride = x.numel(), 1
+        else:
+            axis = x.size(dim)
+            stride = x.numel() // axis if axis else 0
+        count = _offline_repeat_count(repeats, axis, kwargs.get("output_size"))
+        required = count * stride * x.element_size()
+        if required >= _PREFLIGHT_THRESHOLD_BYTES:
+            check_allocation(required, x.device, "torch.repeat_interleave")
     return torch.repeat_interleave(*args, **kwargs)
 
 
@@ -340,14 +395,12 @@ def guarded_common_upscale(*args, **kwargs):
 
 
 def guarded_hf_call(_fn, /, *args, **kwargs):
-    """为 HuggingFace 下载/模型加载函数默认注入 local_files_only=True，阻止离线环境联网阻塞；
-    若本地缓存缺失目标模型，抛出包含具体模型名与配置方式的明确中文报错（继承 OSError 以兼容上游回退）。"""
+    """Keep model loads offline by default and explain missing local resources."""
     allow_online = os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD", "0") == "1"
     injected_lfo = False
     if not allow_online and "local_files_only" not in kwargs:
         try:
-            sig = inspect.signature(_fn)
-            params = sig.parameters
+            params = inspect.signature(_fn).parameters
             accepts_lfo = "local_files_only" in params or any(
                 p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
             )
@@ -358,24 +411,69 @@ def guarded_hf_call(_fn, /, *args, **kwargs):
             pass
     try:
         return _fn(*args, **kwargs)
-    except Exception as exc:
-        if injected_lfo:
-            ename = type(exc).__name__
-            emsg = str(exc)
-            if (
-                "LocalEntryNotFound" in ename
-                or "local_files_only" in emsg
-                or "cannot find the requested files in the local cache" in emsg.lower()
-                or "not found in local cache" in emsg.lower()
-            ):
-                target = kwargs.get("repo_id") or kwargs.get("pretrained_model_name_or_path") or (args[0] if args else "<unknown>")
-                raise FileNotFoundError(
-                    f"[offline-node] 离线模式加载本地模型失败（已强制 local_files_only=True）："
-                    f"未在本地目录或 HuggingFace 缓存中找到 `{target}`。"
-                    f"请先将对应模型权重放置到本地模型目录或缓存目录（环境变量 `HF_HOME` / `HUGGINGFACE_HUB_CACHE`），"
-                    f"或在允许联网的环境设置 `COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1` 后重试。原始错误：{emsg}"
-                ) from exc
+    except (OSError, ValueError) as exc:
+        if kwargs.get("local_files_only") is True and _is_hf_model_missing(exc):
+            message = str(exc)
+            if "[ComfyUI 离线模型]" not in message:
+                hint = _hf_missing_model_hint(_fn, args, kwargs, injected_lfo)
+                if len(exc.args) == 1 and isinstance(exc.args[0], str):
+                    exc.args = (f"{exc.args[0]}\n{hint}",)
+                else:
+                    exc.add_note(hint)
         raise
+
+
+def _is_hf_model_missing(exc):
+    for error in (exc, exc.__cause__):
+        error_type = type(error)
+        if (
+            error_type.__name__ == "LocalEntryNotFoundError"
+            and error_type.__module__.startswith("huggingface_hub.")
+        ):
+            return True
+    if type(exc) is not OSError:
+        return False
+    message = str(exc).lower()
+    return (
+        "does not appear to have a file named " in message
+        or "does not appear to have files named " in message
+        or (message.startswith("can't load tokenizer for ") and "path to a directory" in message)
+        or (message.startswith("can't load the configuration of ") and "config.json" in message)
+        or (message.startswith("cannot load model ") and "model is not cached locally" in message)
+    )
+
+
+def _hf_missing_model_hint(_fn, args, kwargs, injected_lfo):
+    target = (
+        kwargs.get("repo_id")
+        or kwargs.get("pretrained_model_name_or_path")
+        or (args[0] if args else None)
+    )
+    filename = kwargs.get("filename")
+    if filename is None and getattr(_fn, "__name__", "") == "hf_hub_download" and len(args) > 1:
+        filename = args[1]
+    details = []
+    for name, value in (
+        ("模型 ID 或路径", target),
+        ("filename", filename),
+        ("revision", kwargs.get("revision")),
+        ("subfolder", kwargs.get("subfolder")),
+        ("local_dir", kwargs.get("local_dir")),
+        ("cache_dir", kwargs.get("cache_dir")),
+    ):
+        if isinstance(value, (str, os.PathLike)) and value and "://" not in str(value):
+            details.append(f"{name}={str(value)!r}")
+    requested = f"（{', '.join(details)}）" if details else ""
+    hint = (
+        f"[ComfyUI 离线模型] 缺少本地模型文件{requested}。"
+        "请将所选版本的权重、配置及词表提前复制到上述本地目录，"
+        "或将完整 Hugging Face 缓存复制到 `HF_HUB_CACHE` 指定的目录"
+        "（例如 `HF_HUB_CACHE=/models/huggingface/hub`）。"
+        "节点支持本地模型路径时，可在模型选项中填写完整路径。"
+    )
+    if injected_lfo:
+        hint += "如需在联网环境预下载，可以设置 `COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1` 后再加载。"
+    return hint
 
 
 def guarded_cuda_empty_cache():

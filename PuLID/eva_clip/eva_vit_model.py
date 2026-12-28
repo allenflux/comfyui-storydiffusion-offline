@@ -8,9 +8,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 try:
-    from timm.models.layers import drop_path, to_2tuple, trunc_normal_
+    from ..._vendor.timm.models.layers import drop_path, to_2tuple, trunc_normal_
 except:
-    from timm.layers import drop_path, to_2tuple, trunc_normal_
+    from ..._vendor.timm.layers import drop_path, to_2tuple, trunc_normal_
     
 from .transformer import PatchDropout
 from .rope import VisionRotaryEmbedding, VisionRotaryEmbeddingFast

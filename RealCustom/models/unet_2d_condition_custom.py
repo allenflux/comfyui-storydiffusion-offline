@@ -22,7 +22,7 @@ import torch.utils.checkpoint
 
 from einops import rearrange
 
-from diffusers.models.modeling_utils import ModelMixin
+from ..._vendor.diffusers.models.modeling_utils import ModelMixin
 # from diffusers.models.unet_2d_blocks import (
 from .unet_2d_blocks_custom import (
     CrossAttnDownBlock2D,
@@ -35,22 +35,12 @@ from .unet_2d_blocks_custom import (
     get_up_block,
 )
 
-from diffusers.configuration_utils import ConfigMixin, register_to_config
-from diffusers.loaders import UNet2DConditionLoadersMixin
-from diffusers.utils import BaseOutput, logging
-from diffusers.models.activations import get_activation
-from diffusers.models.attention_processor import AttentionProcessor, AttnProcessor
-from diffusers.models.embeddings import (
-    GaussianFourierProjection,
-    ImageHintTimeEmbedding,
-    ImageProjection,
-    ImageTimeEmbedding,
-    TextImageProjection,
-    TextImageTimeEmbedding,
-    TextTimeEmbedding,
-    TimestepEmbedding,
-    Timesteps,
-)
+from ..._vendor.diffusers.configuration_utils import ConfigMixin, register_to_config
+from ..._vendor.diffusers.loaders import UNet2DConditionLoadersMixin
+from ..._vendor.diffusers.utils import BaseOutput, logging
+from ..._vendor.diffusers.models.activations import get_activation
+from ..._vendor.diffusers.models.attention_processor import AttentionProcessor, AttnProcessor
+from ..._vendor.diffusers.models.embeddings import GaussianFourierProjection, ImageHintTimeEmbedding, ImageProjection, ImageTimeEmbedding, TextImageProjection, TextImageTimeEmbedding, TextTimeEmbedding, TimestepEmbedding, Timesteps
 
 from ..utils import update_dict
 

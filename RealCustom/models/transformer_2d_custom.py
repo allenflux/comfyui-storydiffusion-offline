@@ -20,13 +20,13 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from diffusers.configuration_utils import ConfigMixin, register_to_config
-from diffusers.models.embeddings import ImagePositionalEmbeddings
-from diffusers.utils import BaseOutput, deprecate
+from ..._vendor.diffusers.configuration_utils import ConfigMixin, register_to_config
+from ..._vendor.diffusers.models.embeddings import ImagePositionalEmbeddings
+from ..._vendor.diffusers.utils import BaseOutput, deprecate
 # from diffusers.models.attention import BasicTransformerBlock
 from .attention_custom import BasicTransformerBlock
-from diffusers.models.embeddings import PatchEmbed
-from diffusers.models.modeling_utils import ModelMixin
+from ..._vendor.diffusers.models.embeddings import PatchEmbed
+from ..._vendor.diffusers.models.modeling_utils import ModelMixin
 
 from ..utils import update_dict
 
